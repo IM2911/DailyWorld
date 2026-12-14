@@ -1,9 +1,15 @@
-// default open-next.config.ts file created by @opennextjs/cloudflare
+// OpenNext config for the dailyworld Worker.
+//
+// Every page is prerendered at build time and nothing revalidates, so pages are
+// read from the static-assets incremental cache instead of being rendered on
+// each request. With the default "dummy" cache the Worker re-rendered every page
+// per request, which intermittently exceeded the Workers CPU limit and returned
+// 500 errors. Cache interception serves those prerendered pages without loading
+// the Next.js server at all.
 import { defineCloudflareConfig } from "@opennextjs/cloudflare";
-// import r2IncrementalCache from "@opennextjs/cloudflare/overrides/incremental-cache/r2-incremental-cache";
+import staticAssetsIncrementalCache from "@opennextjs/cloudflare/overrides/incremental-cache/static-assets-incremental-cache";
 
 export default defineCloudflareConfig({
-	// For best results consider enabling R2 caching
-	// See https://opennext.js.org/cloudflare/caching for more details
-	// incrementalCache: r2IncrementalCache
+  incrementalCache: staticAssetsIncrementalCache,
+  enableCacheInterception: true,
 });

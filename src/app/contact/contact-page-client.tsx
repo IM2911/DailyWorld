@@ -232,6 +232,57 @@ export function ContactPageClient() {
           </button>
         </form>
       </div>
+
+      <section className="mt-12 space-y-8 text-slate-600 dark:text-slate-300 leading-relaxed">
+        <div>
+          <h2 className="mb-3 text-2xl font-normal text-slate-900 dark:text-slate-50">
+            What to include
+          </h2>
+          <p>
+            The quickest messages to answer tell us exactly what you saw. If a calculator result looks wrong, please include:
+          </p>
+          <ul className="mt-3 list-disc space-y-1 pl-6">
+            <li>the name of the calculator or guide, or its address;</li>
+            <li>the values you entered: watts, hours a day, days a month and your price per kWh;</li>
+            <li>the result you got and the result you expected, with where your figure comes from (a bill, a meter reading, a plug-in energy monitor);</li>
+            <li>for display problems, your device and browser.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 className="mb-3 text-2xl font-normal text-slate-900 dark:text-slate-50">
+            When we reply
+          </h2>
+          <p>
+            DailyWorld is a small independent project, so replies usually take a few working days. Corrections to a calculation or a guide are checked against the formula and its sources first; when you are right, we fix the page and update its date.
+          </p>
+        </div>
+
+        <div>
+          <h2 className="mb-3 text-2xl font-normal text-slate-900 dark:text-slate-50">
+            Before you write
+          </h2>
+          <ul className="list-disc space-y-1 pl-6">
+            <li>
+              Not sure how a result is worked out? Every calculator shows its formula, and our{" "}
+              <a href="/guides/kwh-explained-a-complete-guide" className="text-brand-600 dark:text-brand-400 underline">guide to kilowatt-hours</a>{" "}
+              explains the maths step by step.
+            </li>
+            <li>
+              Questions about your own bill or tariff are best answered by your electricity supplier, who can see your account. Our{" "}
+              <a href="/guides/how-to-read-your-electricity-meter" className="text-brand-600 dark:text-brand-400 underline">meter-reading guide</a>{" "}
+              helps you check the numbers yourself.
+            </li>
+            <li>
+              We cannot give electrical installation or safety advice for a specific home. For wiring, appliances that trip breakers or anything that smells of burning, contact a qualified electrician.
+            </li>
+            <li>
+              How we handle the details you send is explained in our{" "}
+              <a href="/privacy-policy" className="text-brand-600 dark:text-brand-400 underline">privacy policy</a>.
+            </li>
+          </ul>
+        </div>
+      </section>
     </div>
   );
 }
