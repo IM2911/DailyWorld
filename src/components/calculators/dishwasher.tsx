@@ -4,9 +4,10 @@ import { useState } from "react";
 import { CalculatorInput } from "../calculator-input";
 import { ElectricityPriceInput } from "../price-input";
 import { ResultCard, ResultRow } from "../result-row";
-import { formatCurrency } from "@/lib/calculations";
+import { useMoney } from "@/lib/currency";
 
 export function DishwasherCalculator() {
+  const money = useMoney();
   const [watts, setWatts] = useState("1800");
   const [cycles, setCycles] = useState("4");
   const [hoursPerCycle, setHoursPerCycle] = useState("2");
@@ -16,8 +17,8 @@ export function DishwasherCalculator() {
   const handlePrice = (raw: string) => {
     setPrice(raw);
     const n = parseFloat(raw);
-    if (isNaN(n) || n < 0 || n > 1) {
-      setPriceError("Enter a valid price (e.g. 0.15)");
+    if (isNaN(n) || n < 0 || n > 1000000) {
+      setPriceError("Enter a valid price");
     } else {
       setPriceError(undefined);
     }
@@ -67,13 +68,13 @@ export function DishwasherCalculator() {
           <div className="space-y-3">
             <ResultCard
               title="Cost per load"
-              value={formatCurrency(costPerCycle)}
+              value={money(costPerCycle)}
               note="Energy cost only"
             />
             <div className="rounded-lg border border-border p-4 space-y-0">
-              <ResultRow label="Per day" value={formatCurrency(dailyCost)} />
-              <ResultRow label="Per month" value={formatCurrency(monthlyCost)} highlight />
-              <ResultRow label="Annual cost" value={formatCurrency(monthlyCost * 12)} />
+              <ResultRow label="Per day" value={money(dailyCost)} />
+              <ResultRow label="Per month" value={money(monthlyCost)} highlight />
+              <ResultRow label="Annual cost" value={money(monthlyCost * 12)} />
             </div>
           </div>
         ) : (

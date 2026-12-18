@@ -4,9 +4,11 @@ import { useState } from "react";
 import { CalculatorInput } from "../calculator-input";
 import { ElectricityPriceInput } from "../price-input";
 import { ResultCard, ResultRow } from "../result-row";
-import { formatCurrency, kWhToCost } from "@/lib/calculations";
+import { kWhToCost } from "@/lib/calculations";
+import { useMoney } from "@/lib/currency";
 
 export function KWhToCostCalculator() {
+  const money = useMoney();
   const [kWh, setKWh] = useState("500");
   const [price, setPrice] = useState("0.15");
   const [priceError, setPriceError] = useState<string | undefined>();
@@ -16,7 +18,7 @@ export function KWhToCostCalculator() {
     if (raw === "") return undefined;
     if (isNaN(n)) return "Enter a valid number.";
     if (n < 0) return "Price cannot be negative.";
-    if (n > 1) return "Check cents vs dollars (e.g. 0.15 not 15).";
+    if (n > 1000000) return "Check the price: that looks too high.";
     return undefined;
   };
 
@@ -51,13 +53,13 @@ export function KWhToCostCalculator() {
           <div className="space-y-3">
             <ResultCard
               title="Total cost"
-              value={formatCurrency(totalCost)}
-              note={`For ${k} kWh at ${formatCurrency(p)}/kWh`}
+              value={money(totalCost)}
+              note={`For ${k} kWh at ${money(p)}/kWh`}
             />
             <div className="rounded-lg border border-border p-4 space-y-0">
-              <ResultRow label="Rate per kWh" value={formatCurrency(p)} />
+              <ResultRow label="Rate per kWh" value={money(p)} />
               <ResultRow label="Total kWh" value={`${k} kWh`} />
-              <ResultRow label="Estimated cost" value={formatCurrency(totalCost)} highlight />
+              <ResultRow label="Estimated cost" value={money(totalCost)} highlight />
             </div>
           </div>
         ) : (

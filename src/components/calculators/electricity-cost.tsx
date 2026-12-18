@@ -4,9 +4,11 @@ import { useState } from "react";
 import { CalculatorInput } from "../calculator-input";
 import { ElectricityPriceInput } from "../price-input";
 import { ResultCard, ResultRow } from "../result-row";
-import { applianceCost, formatCurrency, formatKWh, formatNumber } from "@/lib/calculations";
+import { applianceCost, formatKWh, formatNumber } from "@/lib/calculations";
+import { useMoney } from "@/lib/currency";
 
 export function ElectricityCostCalculator() {
+  const money = useMoney();
   const [watts, setWatts] = useState("1000");
   const [hours, setHours] = useState("8");
   const [price, setPrice] = useState("0.15");
@@ -17,7 +19,7 @@ export function ElectricityCostCalculator() {
     if (raw === "") return undefined;
     if (isNaN(n)) return "Enter a valid number.";
     if (n < 0) return "Price cannot be negative.";
-    if (n > 1) return "Check cents vs dollars (e.g. 0.15 not 15).";
+    if (n > 1000000) return "Check the price: that looks too high.";
     return undefined;
   };
 
@@ -61,14 +63,14 @@ export function ElectricityCostCalculator() {
           <div className="space-y-3">
             <ResultCard
               title="Daily cost"
-              value={formatCurrency(result.costPerDay)}
+              value={money(result.costPerDay)}
               note="Based on your inputs"
             />
             <div className="rounded-lg border border-border p-4 space-y-0">
-              <ResultRow label="Per hour" value={formatCurrency(result.costPerHour)} />
-              <ResultRow label="Per week" value={formatCurrency(result.costPerWeek)} />
-              <ResultRow label="Per month" value={formatCurrency(result.costPerMonth)} highlight />
-              <ResultRow label="Per year" value={formatCurrency(result.costPerYear)} />
+              <ResultRow label="Per hour" value={money(result.costPerHour)} />
+              <ResultRow label="Per week" value={money(result.costPerWeek)} />
+              <ResultRow label="Per month" value={money(result.costPerMonth)} highlight />
+              <ResultRow label="Per year" value={money(result.costPerYear)} />
               <ResultRow label="Energy used" value={formatKWh(result.kWhPerDay)} />
             </div>
             <p className="text-xs text-slate-500">

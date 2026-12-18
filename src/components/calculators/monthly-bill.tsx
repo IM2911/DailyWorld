@@ -4,9 +4,11 @@ import { useState } from "react";
 import { CalculatorInput } from "../calculator-input";
 import { ElectricityPriceInput } from "../price-input";
 import { ResultCard, ResultRow } from "../result-row";
-import { formatCurrency } from "@/lib/calculations";
+import { useCurrencySymbol, useMoney } from "@/lib/currency";
 
 export function MonthlyBillCalculator() {
+  const money = useMoney();
+  const symbol = useCurrencySymbol();
   const [kWh, setKWh] = useState("850");
   const [price, setPrice] = useState("0.15");
   const [fixedFee, setFixedFee] = useState("15");
@@ -15,8 +17,8 @@ export function MonthlyBillCalculator() {
   const handlePrice = (raw: string) => {
     setPrice(raw);
     const n = parseFloat(raw);
-    if (isNaN(n) || n < 0 || n > 1) {
-      setPriceError("Enter a valid price (e.g. 0.15)");
+    if (isNaN(n) || n < 0 || n > 1000000) {
+      setPriceError("Enter a valid price");
     } else {
       setPriceError(undefined);
     }
@@ -45,7 +47,7 @@ export function MonthlyBillCalculator() {
           label="Fixed monthly fees / taxes"
           value={fixedFee}
           onChange={setFixedFee}
-          unit="$"
+          unit={symbol}
           helper="Customer charge, metering, or fixed grid connection fees."
         />
       </div>
@@ -57,14 +59,14 @@ export function MonthlyBillCalculator() {
           <div className="space-y-3">
             <ResultCard
               title="Total monthly bill"
-              value={formatCurrency(totalBill)}
+              value={money(totalBill)}
               note="Energy charge + fixed fees"
             />
             <div className="rounded-lg border border-border p-4 space-y-0">
-              <ResultRow label="Energy charge" value={formatCurrency(energyCost)} />
-              <ResultRow label="Fixed fees / taxes" value={formatCurrency(f)} />
-              <ResultRow label="Total bill" value={formatCurrency(totalBill)} highlight />
-              <ResultRow label="Effective rate" value={`${formatCurrency(totalBill / (k || 1))}/kWh`} />
+              <ResultRow label="Energy charge" value={money(energyCost)} />
+              <ResultRow label="Fixed fees / taxes" value={money(f)} />
+              <ResultRow label="Total bill" value={money(totalBill)} highlight />
+              <ResultRow label="Effective rate" value={`${money(totalBill / (k || 1))}/kWh`} />
             </div>
           </div>
         ) : (

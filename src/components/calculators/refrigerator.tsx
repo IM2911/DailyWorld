@@ -4,9 +4,11 @@ import { useState } from "react";
 import { CalculatorInput } from "../calculator-input";
 import { ElectricityPriceInput } from "../price-input";
 import { ResultCard, ResultRow } from "../result-row";
-import { applianceCost, formatCurrency, formatKWh } from "@/lib/calculations";
+import { applianceCost, formatKWh } from "@/lib/calculations";
+import { useMoney } from "@/lib/currency";
 
 export function RefrigeratorCalculator() {
+  const money = useMoney();
   const [watts, setWatts] = useState("150");
   const [dutyCycle, setDutyCycle] = useState("33");
   const [price, setPrice] = useState("0.15");
@@ -15,8 +17,8 @@ export function RefrigeratorCalculator() {
   const handlePrice = (raw: string) => {
     setPrice(raw);
     const n = parseFloat(raw);
-    if (isNaN(n) || n < 0 || n > 1) {
-      setPriceError("Enter a valid price (e.g. 0.15)");
+    if (isNaN(n) || n < 0 || n > 1000000) {
+      setPriceError("Enter a valid price");
     } else {
       setPriceError(undefined);
     }
@@ -58,14 +60,14 @@ export function RefrigeratorCalculator() {
           <div className="space-y-3">
             <ResultCard
               title="Monthly cost"
-              value={formatCurrency(monthlyCost)}
+              value={money(monthlyCost)}
               note="30-day estimate"
             />
             <div className="rounded-lg border border-border p-4 space-y-0">
               <ResultRow label="Avg runtime/day" value={`${avgHoursPerDay.toFixed(1)} hours`} />
               <ResultRow label="Energy per day" value={formatKWh(dailyKWh)} />
               <ResultRow label="Energy per month" value={formatKWh(dailyKWh * 30)} highlight />
-              <ResultRow label="Annual cost" value={formatCurrency(monthlyCost * 12)} />
+              <ResultRow label="Annual cost" value={money(monthlyCost * 12)} />
             </div>
             <p className="text-xs text-slate-500">
               Note: Refrigerators cycle on and off based on internal temperature.

@@ -4,9 +4,10 @@ import { useState } from "react";
 import { CalculatorInput } from "../calculator-input";
 import { ElectricityPriceInput } from "../price-input";
 import { ResultCard, ResultRow } from "../result-row";
-import { formatCurrency } from "@/lib/calculations";
+import { useMoney } from "@/lib/currency";
 
 export function TelevisionCalculator() {
+  const money = useMoney();
   const [watts, setWatts] = useState("100");
   const [hours, setHours] = useState("5");
   const [price, setPrice] = useState("0.15");
@@ -15,8 +16,8 @@ export function TelevisionCalculator() {
   const handlePrice = (raw: string) => {
     setPrice(raw);
     const n = parseFloat(raw);
-    if (isNaN(n) || n < 0 || n > 1) {
-      setPriceError("Enter a valid price (e.g. 0.15)");
+    if (isNaN(n) || n < 0 || n > 1000000) {
+      setPriceError("Enter a valid price");
     } else {
       setPriceError(undefined);
     }
@@ -57,13 +58,13 @@ export function TelevisionCalculator() {
           <div className="space-y-3">
             <ResultCard
               title="Monthly cost"
-              value={formatCurrency(monthlyCost)}
+              value={money(monthlyCost)}
               note="30-day estimate"
             />
             <div className="rounded-lg border border-border p-4 space-y-0">
-              <ResultRow label="Cost per hour" value={formatCurrency((w / 1000) * p)} />
-              <ResultRow label="Cost per day" value={formatCurrency(dailyCost)} highlight />
-              <ResultRow label="Annual cost" value={formatCurrency(monthlyCost * 12)} />
+              <ResultRow label="Cost per hour" value={money((w / 1000) * p)} />
+              <ResultRow label="Cost per day" value={money(dailyCost)} highlight />
+              <ResultRow label="Annual cost" value={money(monthlyCost * 12)} />
             </div>
           </div>
         ) : (

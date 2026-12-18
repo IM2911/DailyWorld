@@ -4,9 +4,11 @@ import { useState } from "react";
 import { CalculatorInput } from "../calculator-input";
 import { ElectricityPriceInput } from "../price-input";
 import { ResultCard, ResultRow } from "../result-row";
-import { applianceCost, formatCurrency, formatKWh, formatNumber } from "@/lib/calculations";
+import { applianceCost, formatKWh, formatNumber } from "@/lib/calculations";
+import { useMoney } from "@/lib/currency";
 
 export function ApplianceEnergyCalculator() {
+  const money = useMoney();
   const [watts, setWatts] = useState("1500");
   const [hours, setHours] = useState("2");
   const [price, setPrice] = useState("0.15");
@@ -17,7 +19,7 @@ export function ApplianceEnergyCalculator() {
     if (raw === "") return undefined;
     if (isNaN(n)) return "Enter a valid number.";
     if (n < 0) return "Price cannot be negative.";
-    if (n > 1) return "Check cents vs dollars (e.g. 0.15 not 15).";
+    if (n > 1000000) return "Check the price: that looks too high.";
     return undefined;
   };
 
@@ -60,14 +62,14 @@ export function ApplianceEnergyCalculator() {
           <div className="space-y-3">
             <ResultCard
               title="Monthly cost"
-              value={formatCurrency(result.costPerMonth)}
+              value={money(result.costPerMonth)}
               note="30-day estimate"
             />
             <div className="rounded-lg border border-border p-4 space-y-0">
               <ResultRow label="Energy per hour" value={formatKWh(result.kWhPerHour)} />
               <ResultRow label="Energy per day" value={formatKWh(result.kWhPerDay)} />
               <ResultRow label="Energy per month" value={formatKWh(result.kWhPerMonth)} highlight />
-              <ResultRow label="Annual cost" value={formatCurrency(result.costPerYear)} />
+              <ResultRow label="Annual cost" value={money(result.costPerYear)} />
             </div>
             <p className="text-xs text-slate-500">
               Energy (kWh) = (Watts / 1000) × Hours × Days. Cost = kWh × Price.

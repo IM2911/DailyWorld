@@ -4,10 +4,11 @@ import { useState } from "react";
 import { CalculatorInput } from "../calculator-input";
 import { ElectricityPriceInput } from "../price-input";
 import { ResultCard, ResultRow } from "../result-row";
-import { formatCurrency } from "@/lib/calculations";
+import { useMoney } from "@/lib/currency";
 
 /** Battery energy (Wh) = mAh × volts ÷ 1000; energy from the wall = Wh ÷ efficiency. */
 export function PhoneChargingCalculator() {
+  const money = useMoney();
   const [mah, setMah] = useState("4500");
   const [volts, setVolts] = useState("3.85");
   const [eff, setEff] = useState("80");
@@ -18,7 +19,7 @@ export function PhoneChargingCalculator() {
   const handlePrice = (raw: string) => {
     setPrice(raw);
     const n = parseFloat(raw);
-    setPriceError(isNaN(n) || n < 0 || n > 1 ? "Enter a valid price (e.g. 0.15)" : undefined);
+    setPriceError(isNaN(n) || n < 0 || n > 1000000 ? "Enter a valid price" : undefined);
   };
 
   const c = parseFloat(mah), v = parseFloat(volts), e = parseFloat(eff) / 100, n = parseFloat(charges), p = parseFloat(price);
@@ -39,11 +40,11 @@ export function PhoneChargingCalculator() {
         <h3 className="font-semibold mb-3 text-slate-900 dark:text-slate-50">Charging cost</h3>
         {valid ? (
           <div className="space-y-3">
-            <ResultCard title="Cost per year" value={formatCurrency(yearly)} note={`${n} full ${n === 1 ? "charge" : "charges"} a day`} />
+            <ResultCard title="Cost per year" value={money(yearly)} note={`${n} full ${n === 1 ? "charge" : "charges"} a day`} />
             <div className="rounded-lg border border-border p-4 space-y-0">
               <ResultRow label="Energy per full charge" value={`${(wallKwh * 1000).toFixed(1)} Wh`} />
-              <ResultRow label="Cost per full charge" value={formatCurrency(wallKwh * p, "USD", 4)} />
-              <ResultRow label="Cost per month" value={formatCurrency(yearly / 12)} highlight />
+              <ResultRow label="Cost per full charge" value={money(wallKwh * p, "USD", 4)} />
+              <ResultRow label="Cost per month" value={money(yearly / 12)} highlight />
             </div>
           </div>
         ) : (

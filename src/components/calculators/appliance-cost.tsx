@@ -4,11 +4,12 @@ import { useState } from "react";
 import { CalculatorInput } from "../calculator-input";
 import { ElectricityPriceInput } from "../price-input";
 import { ResultCard, ResultRow } from "../result-row";
-import { formatCurrency } from "@/lib/calculations";
+import { useMoney } from "@/lib/currency";
 import { getAppliance } from "@/lib/appliance-calculators";
 
 /** Cost = kW × hours per day × price, for the appliances in lib/appliance-calculators.ts. */
 export function ApplianceCostCalculator({ slug }: { slug: string }) {
+  const money = useMoney();
   const a = getAppliance(slug);
   const [watts, setWatts] = useState(String(a.defaultWatts));
   const [time, setTime] = useState(String(a.defaultTime));
@@ -18,7 +19,7 @@ export function ApplianceCostCalculator({ slug }: { slug: string }) {
   const handlePrice = (raw: string) => {
     setPrice(raw);
     const n = parseFloat(raw);
-    setPriceError(isNaN(n) || n < 0 || n > 1 ? "Enter a valid price (e.g. 0.15)" : undefined);
+    setPriceError(isNaN(n) || n < 0 || n > 1000000 ? "Enter a valid price" : undefined);
   };
 
   const w = parseFloat(watts);
@@ -40,12 +41,12 @@ export function ApplianceCostCalculator({ slug }: { slug: string }) {
         <h3 className="font-semibold mb-3 text-slate-900 dark:text-slate-50">Running cost</h3>
         {valid ? (
           <div className="space-y-3">
-            <ResultCard title="Monthly cost" value={formatCurrency(daily * 30)} note="30-day estimate" />
+            <ResultCard title="Monthly cost" value={money(daily * 30)} note="30-day estimate" />
             <div className="rounded-lg border border-border p-4 space-y-0">
-              <ResultRow label="Cost per hour of use" value={formatCurrency((w / 1000) * p)} />
-              <ResultRow label="Cost per day" value={formatCurrency(daily)} highlight />
+              <ResultRow label="Cost per hour of use" value={money((w / 1000) * p)} />
+              <ResultRow label="Cost per day" value={money(daily)} highlight />
               <ResultRow label="Energy per day" value={`${kwhDay.toFixed(2)} kWh`} />
-              <ResultRow label="Annual cost" value={formatCurrency(daily * 365)} />
+              <ResultRow label="Annual cost" value={money(daily * 365)} />
             </div>
           </div>
         ) : (

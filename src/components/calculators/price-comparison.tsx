@@ -3,9 +3,12 @@
 import { useState } from "react";
 import { CalculatorInput } from "../calculator-input";
 import { ResultCard, ResultRow } from "../result-row";
-import { formatCurrency, priceComparison } from "@/lib/calculations";
+import { priceComparison } from "@/lib/calculations";
+import { useCurrencySymbol, useMoney } from "@/lib/currency";
 
 export function PriceComparisonCalculator() {
+  const money = useMoney();
+  const symbol = useCurrencySymbol();
   const [kWh, setKWh] = useState("850");
   const [rate1, setRate1] = useState("0.12");
   const [rate2, setRate2] = useState("0.15");
@@ -35,19 +38,19 @@ export function PriceComparisonCalculator() {
           label="Plan A rate"
           value={rate1}
           onChange={setRate1}
-          unit="$/kWh"
+          unit={`${symbol}/kWh`}
         />
         <CalculatorInput
           label="Plan B rate"
           value={rate2}
           onChange={setRate2}
-          unit="$/kWh"
+          unit={`${symbol}/kWh`}
         />
         <CalculatorInput
           label="Plan C rate"
           value={rate3}
           onChange={setRate3}
-          unit="$/kWh"
+          unit={`${symbol}/kWh`}
         />
       </div>
       <div>
@@ -58,12 +61,12 @@ export function PriceComparisonCalculator() {
           {results.map((res, i) => (
             <div key={i} className="rounded-lg border border-border p-4">
               <p className="font-medium text-sm text-slate-700 dark:text-slate-300">
-                {res.label} ({formatCurrency(res.pricePerKWh)}/kWh)
+                {res.label} ({money(res.pricePerKWh)}/kWh)
               </p>
               <div className="mt-2 flex justify-between items-center">
                 <span className="text-xs text-slate-500">Monthly cost:</span>
                 <span className="font-medium text-brand-600">
-                  {formatCurrency(res.monthlyCost)}
+                  {money(res.monthlyCost)}
                 </span>
               </div>
             </div>

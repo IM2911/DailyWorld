@@ -4,13 +4,14 @@ import { useState } from "react";
 import { CalculatorInput } from "../calculator-input";
 import { ElectricityPriceInput } from "../price-input";
 import { ResultCard, ResultRow } from "../result-row";
-import { formatCurrency } from "@/lib/calculations";
+import { useMoney } from "@/lib/currency";
 
 /**
  * Energy from the grid = battery kWh × (to% − from%) ÷ charging efficiency.
  * Cost per 100 miles = 100 ÷ (miles per kWh) ÷ efficiency × price.
  */
 export function EvChargingCalculator() {
+  const money = useMoney();
   const [battery, setBattery] = useState("60");
   const [from, setFrom] = useState("20");
   const [to, setTo] = useState("80");
@@ -22,7 +23,7 @@ export function EvChargingCalculator() {
   const handlePrice = (raw: string) => {
     setPrice(raw);
     const n = parseFloat(raw);
-    setPriceError(isNaN(n) || n < 0 || n > 1 ? "Enter a valid price (e.g. 0.15)" : undefined);
+    setPriceError(isNaN(n) || n < 0 || n > 1000000 ? "Enter a valid price" : undefined);
   };
 
   const b = parseFloat(battery), f = parseFloat(from), t = parseFloat(to), e = parseFloat(eff) / 100, m = parseFloat(miPerKwh), p = parseFloat(price);
@@ -44,12 +45,12 @@ export function EvChargingCalculator() {
         <h3 className="font-semibold mb-3 text-slate-900 dark:text-slate-50">Home charging cost</h3>
         {valid ? (
           <div className="space-y-3">
-            <ResultCard title="Cost of this charge" value={formatCurrency(gridKwh * p)} note={`${f}% to ${t}%`} />
+            <ResultCard title="Cost of this charge" value={money(gridKwh * p)} note={`${f}% to ${t}%`} />
             <div className="rounded-lg border border-border p-4 space-y-0">
               <ResultRow label="Energy from the grid" value={`${gridKwh.toFixed(1)} kWh`} />
-              <ResultRow label="Cost of a full 0–100% charge" value={formatCurrency((b / e) * p)} />
-              <ResultRow label="Cost per 100 miles" value={formatCurrency(per100mi)} highlight />
-              <ResultRow label="Cost per 100 km" value={formatCurrency(per100mi / 1.609344)} />
+              <ResultRow label="Cost of a full 0–100% charge" value={money((b / e) * p)} />
+              <ResultRow label="Cost per 100 miles" value={money(per100mi)} highlight />
+              <ResultRow label="Cost per 100 km" value={money(per100mi / 1.609344)} />
             </div>
           </div>
         ) : (

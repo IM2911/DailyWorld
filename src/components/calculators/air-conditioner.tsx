@@ -4,9 +4,11 @@ import { useState } from "react";
 import { CalculatorInput } from "../calculator-input";
 import { ElectricityPriceInput } from "../price-input";
 import { ResultCard, ResultRow } from "../result-row";
-import { applianceCost, formatCurrency, formatKWh } from "@/lib/calculations";
+import { applianceCost, formatKWh } from "@/lib/calculations";
+import { useMoney } from "@/lib/currency";
 
 export function AirConditionerCalculator() {
+  const money = useMoney();
   const [watts, setWatts] = useState("1200");
   const [hours, setHours] = useState("8");
   const [daysPerMonth, setDaysPerMonth] = useState("30");
@@ -16,8 +18,8 @@ export function AirConditionerCalculator() {
   const handlePrice = (raw: string) => {
     setPrice(raw);
     const n = parseFloat(raw);
-    if (isNaN(n) || n < 0 || n > 1) {
-      setPriceError("Enter a valid price (e.g. 0.15)");
+    if (isNaN(n) || n < 0 || n > 1000000) {
+      setPriceError("Enter a valid price");
     } else {
       setPriceError(undefined);
     }
@@ -68,14 +70,14 @@ export function AirConditionerCalculator() {
           <div className="space-y-3">
             <ResultCard
               title="Monthly AC cost"
-              value={formatCurrency(monthlyCost)}
+              value={money(monthlyCost)}
               note={`For ${d} cooling days`}
             />
             <div className="rounded-lg border border-border p-4 space-y-0">
-              <ResultRow label="Cost per day" value={formatCurrency(dailyCost)} />
+              <ResultRow label="Cost per day" value={money(dailyCost)} />
               <ResultRow label="Monthly energy" value={formatKWh(monthlyKWh)} highlight />
-              <ResultRow label="Hourly cost" value={formatCurrency((w / 1000) * p)} />
-              <ResultRow label="Summer season (3 mos)" value={formatCurrency(monthlyCost * 3)} />
+              <ResultRow label="Hourly cost" value={money((w / 1000) * p)} />
+              <ResultRow label="Summer season (3 mos)" value={money(monthlyCost * 3)} />
             </div>
           </div>
         ) : (

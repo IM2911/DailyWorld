@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { AdSidebar } from "@/components/AdSidebar";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { CurrencySelect } from "@/components/currency-select";
 
 interface CalculatorLayoutProps {
   title: string;
@@ -43,6 +44,7 @@ export function CalculatorLayout({
 
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-3 lg:gap-8">
         <section className="calculator-panel dw-settle min-w-0 lg:col-span-2" aria-label={`${title} form`}>
+          <CurrencySelect />
           {children}
         </section>
 

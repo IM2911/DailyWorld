@@ -4,9 +4,10 @@ import { useState } from "react";
 import { CalculatorInput } from "../calculator-input";
 import { ElectricityPriceInput } from "../price-input";
 import { ResultCard, ResultRow } from "../result-row";
-import { formatCurrency } from "@/lib/calculations";
+import { useMoney } from "@/lib/currency";
 
 export function ElectricOvenCalculator() {
+  const money = useMoney();
   const [watts, setWatts] = useState("2500");
   const [hours, setHours] = useState("1.5");
   const [price, setPrice] = useState("0.15");
@@ -15,8 +16,8 @@ export function ElectricOvenCalculator() {
   const handlePrice = (raw: string) => {
     setPrice(raw);
     const n = parseFloat(raw);
-    if (isNaN(n) || n < 0 || n > 1) {
-      setPriceError("Enter a valid price (e.g. 0.15)");
+    if (isNaN(n) || n < 0 || n > 1000000) {
+      setPriceError("Enter a valid price");
     } else {
       setPriceError(undefined);
     }
@@ -58,13 +59,13 @@ export function ElectricOvenCalculator() {
           <div className="space-y-3">
             <ResultCard
               title="Daily cost"
-              value={formatCurrency(dailyCost)}
+              value={money(dailyCost)}
               note="Based on your inputs"
             />
             <div className="rounded-lg border border-border p-4 space-y-0">
-              <ResultRow label="Per week" value={formatCurrency(weeklyCost)} />
-              <ResultRow label="Per month" value={formatCurrency(monthlyCost)} highlight />
-              <ResultRow label="Per year" value={formatCurrency(monthlyCost * 12)} />
+              <ResultRow label="Per week" value={money(weeklyCost)} />
+              <ResultRow label="Per month" value={money(monthlyCost)} highlight />
+              <ResultRow label="Per year" value={money(monthlyCost * 12)} />
             </div>
           </div>
         ) : (

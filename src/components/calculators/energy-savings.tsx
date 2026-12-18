@@ -4,9 +4,12 @@ import { useState } from "react";
 import { CalculatorInput } from "../calculator-input";
 import { ElectricityPriceInput } from "../price-input";
 import { ResultCard, ResultRow } from "../result-row";
-import { energySavings, formatCurrency } from "@/lib/calculations";
+import { energySavings } from "@/lib/calculations";
+import { useCurrencySymbol, useMoney } from "@/lib/currency";
 
 export function EnergySavingsCalculator() {
+  const money = useMoney();
+  const symbol = useCurrencySymbol();
   const [oldWatts, setOldWatts] = useState("100");
   const [newWatts, setNewWatts] = useState("10");
   const [hours, setHours] = useState("6");
@@ -17,8 +20,8 @@ export function EnergySavingsCalculator() {
   const handlePrice = (raw: string) => {
     setPrice(raw);
     const n = parseFloat(raw);
-    if (isNaN(n) || n < 0 || n > 1) {
-      setPriceError("Enter a valid price (e.g. 0.15)");
+    if (isNaN(n) || n < 0 || n > 1000000) {
+      setPriceError("Enter a valid price");
     } else {
       setPriceError(undefined);
     }
@@ -58,7 +61,7 @@ export function EnergySavingsCalculator() {
           label="New appliance purchase cost"
           value={appliancePrice}
           onChange={setAppliancePrice}
-          unit="$"
+          unit={symbol}
           helper="Optional. Used to calculate payback period."
         />
         <ElectricityPriceInput value={price} onChange={handlePrice} error={priceError} />
@@ -71,13 +74,13 @@ export function EnergySavingsCalculator() {
           <div className="space-y-3">
             <ResultCard
               title="Annual savings"
-              value={formatCurrency(savings.annualSavings)}
+              value={money(savings.annualSavings)}
               note={`${savings.percentSaved.toFixed(0)}% reduction in energy cost`}
             />
             <div className="rounded-lg border border-border p-4 space-y-0">
-              <ResultRow label="Monthly savings" value={formatCurrency(savings.monthlySavings)} highlight />
-              <ResultRow label="Old annual cost" value={formatCurrency(savings.oldAnnualCost)} />
-              <ResultRow label="New annual cost" value={formatCurrency(savings.newAnnualCost)} />
+              <ResultRow label="Monthly savings" value={money(savings.monthlySavings)} highlight />
+              <ResultRow label="Old annual cost" value={money(savings.oldAnnualCost)} />
+              <ResultRow label="New annual cost" value={money(savings.newAnnualCost)} />
               {savings.paybackYears !== null && (
                 <ResultRow
                   label="Payback period"
