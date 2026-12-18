@@ -26,7 +26,7 @@ export default function AboutPage() {
         <ul>
           <li>
             <a href="/calculators" className="text-brand-600 underline">
-              Fifteen calculators
+              Twenty-six calculators
             </a>
             , one for each common appliance or question, from refrigerators
             and water heaters to a full monthly bill and a comparison of two
