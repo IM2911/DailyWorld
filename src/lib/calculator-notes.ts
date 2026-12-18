@@ -356,4 +356,185 @@ export const calculatorNotes: Record<string, string> = {
   </tbody>
 </table>
 `,
+
+  "air-fryer": `
+<h2>How to use this calculator</h2>
+<p>Enter your air fryer's wattage, how many minutes you cook with it each day and your price per kWh. The calculator converts minutes to hours, multiplies by the power in kilowatts and by your price.</p>
+<h3>Is an air fryer cheaper than an oven?</h3>
+<p>Usually, for small portions. An air fryer heats a basket of a few litres; a full-size oven heats a much larger box and often needs preheating. For a full tray of food, or several dishes at once, the oven can come out even. Compare both with the <a href="/calculators/electric-oven">electric oven calculator</a>.</p>
+<h3>Typical air fryer power</h3>
+<table>
+  <thead><tr><th>Air fryer</th><th>Typical power</th></tr></thead>
+  <tbody>
+    <tr><td>Compact, 2–3 litres</td><td>1,000–1,400 W</td></tr>
+    <tr><td>Standard, 4–6 litres</td><td>1,400–1,800 W</td></tr>
+    <tr><td>Dual-basket or oven-style</td><td>1,700–2,400 W</td></tr>
+  </tbody>
+</table>
+<p>The heater switches on and off to hold the temperature, so the real energy use is often a little below wattage × time.</p>
+<h3>Ways to cut the cost</h3>
+<ul>
+  <li>Skip preheating when the recipe allows it.</li>
+  <li>Cook in batches back to back while the basket is hot.</li>
+  <li>Do not overfill the basket; air needs to circulate for even, quick cooking.</li>
+</ul>
+`,
+  microwave: `
+<h2>How to use this calculator</h2>
+<p>Enter the microwave's input power, the minutes it runs each day and your price per kWh. The result shows the cost per day, month and year.</p>
+<h3>Input power versus cooking power</h3>
+<p>A microwave sold as "800 W" usually means 800 W of cooking power. The electricity it draws, the <em>input</em> power on the rating plate, is higher, often 1,100–1,300 W for that model. Use the input figure for an accurate cost.</p>
+<h3>Why microwaves are cheap to run</h3>
+<p>They heat the food, not a box of air, and they run for minutes. That makes them one of the cheapest ways to reheat or cook small portions. Standby power from the clock and display adds a little: often 1–3 W, all day, every day.</p>
+<h3>Ways to cut the cost</h3>
+<ul>
+  <li>Cover food so it heats faster and more evenly.</li>
+  <li>Use the microwave instead of the oven or hob for small portions and reheating.</li>
+  <li>Switch it off at the wall if you rarely use the clock.</li>
+</ul>
+`,
+  "clothes-dryer": `
+<h2>How to use this calculator</h2>
+<p>Enter the dryer's power, the average drying time per day and your price per kWh. For a cost per load, enter the length of one cycle as the hours per day.</p>
+<h3>Dryer types make a big difference</h3>
+<table>
+  <thead><tr><th>Type</th><th>Typical power while heating</th></tr></thead>
+  <tbody>
+    <tr><td>Vented electric dryer</td><td>2,000–5,000 W</td></tr>
+    <tr><td>Condenser dryer</td><td>2,000–3,000 W</td></tr>
+    <tr><td>Heat-pump dryer</td><td>600–1,000 W</td></tr>
+  </tbody>
+</table>
+<p>Heat-pump dryers take longer per load but use far less energy, which is why they carry the best energy labels.</p>
+<h3>Ways to cut the cost</h3>
+<ul>
+  <li>Spin clothes at the highest speed the fabric allows; every bit of water spun out is water the dryer does not have to evaporate.</li>
+  <li>Clean the lint filter before every load: a blocked filter slows drying and is a fire risk.</li>
+  <li>Dry full loads, and dry towels and heavy items separately from light clothes.</li>
+  <li>Line-dry when the weather allows. It costs nothing.</li>
+</ul>
+`,
+  dehumidifier: `
+<h2>How to use this calculator</h2>
+<p>Enter the dehumidifier's wattage, the hours it runs per day and your price per kWh. If it has a humidistat, count only the hours the compressor actually runs.</p>
+<h3>Compressor or desiccant?</h3>
+<p>Compressor dehumidifiers cool the air to condense water and are most efficient in warm rooms. Desiccant models use a heated absorbent wheel; they draw a steady 300–650 W but work better in cold spaces such as garages, and release a little warmth into the room.</p>
+<h3>How long should it run?</h3>
+<p>Set the humidistat to the humidity you need, often around 50%, and let it switch itself off. Running it longer only spends money: once the air is dry enough, the extra hours remove very little water.</p>
+<h3>Ways to cut the cost</h3>
+<ul>
+  <li>Close doors and windows in the room you are drying.</li>
+  <li>Fix the cause of the damp where you can: ventilation while cooking and showering, drying clothes outside.</li>
+  <li>Clean the filter regularly so air flows freely.</li>
+</ul>
+`,
+  "electric-kettle": `
+<h2>How to use this calculator</h2>
+<p>Enter the kettle's wattage, the total minutes it boils per day and your price per kWh. A litre of water typically boils in about two to four minutes depending on the kettle and how cold the water is.</p>
+<h3>Why kettle power differs by country</h3>
+<p>In countries with 230 V mains, most kettles are 2,000–3,000 W and boil quickly. In countries with 120 V mains, such as the US and Canada, plug-in kettles are usually limited to about 1,500 W, so they take longer. The energy needed to boil the same water is similar; only the time changes.</p>
+<h3>Ways to cut the cost</h3>
+<ul>
+  <li>Boil only the water you need: heating a full kettle for one cup wastes most of the energy.</li>
+  <li>Descale the kettle in hard-water areas; scale slows heating.</li>
+  <li>Keep hot water in a flask instead of reboiling throughout the day.</li>
+</ul>
+`,
+  "ceiling-fan": `
+<h2>How to use this calculator</h2>
+<p>Enter the fan's wattage at the speed you use, the hours it runs per day and your price per kWh.</p>
+<h3>Fans are cheap; air conditioning is not</h3>
+<p>A ceiling fan moves air across your skin so you feel cooler; it does not lower the room temperature. Even running all day, a fan usually costs a fraction of an air conditioner, which often draws 500–3,500 W. Compare with the <a href="/calculators/air-conditioner">air conditioner calculator</a>.</p>
+<h3>Typical ceiling fan power</h3>
+<table>
+  <thead><tr><th>Fan</th><th>Typical power</th></tr></thead>
+  <tbody>
+    <tr><td>DC-motor fan, low speed</td><td>5–15 W</td></tr>
+    <tr><td>DC-motor fan, high speed</td><td>25–35 W</td></tr>
+    <tr><td>AC-motor fan, high speed</td><td>50–90 W</td></tr>
+  </tbody>
+</table>
+<p>A built-in light adds its own wattage when it is on.</p>
+<h3>Ways to cut the cost</h3>
+<ul>
+  <li>Switch the fan off when you leave the room: it cools people, not rooms.</li>
+  <li>Use a fan with the air conditioner set a few degrees higher.</li>
+</ul>
+`,
+  "hair-dryer": `
+<h2>How to use this calculator</h2>
+<p>Enter the hair dryer's wattage, the minutes you use it each day and your price per kWh. The wattage printed on the dryer is the maximum, on the hottest, fastest setting.</p>
+<h3>Why it adds up less than you might think</h3>
+<p>A hair dryer is one of the most powerful appliances in many homes, but it runs for minutes, not hours. Ten minutes a day at 1,800 W is 0.3 kWh, roughly the same as a 50 W laptop running for six hours.</p>
+<h3>Ways to cut the cost</h3>
+<ul>
+  <li>Towel-dry first: the less water, the shorter the drying.</li>
+  <li>Use the warm rather than the hottest setting where you can.</li>
+  <li>Keep the air intake clean so the motor and heater work efficiently.</li>
+</ul>
+`,
+  laptop: `
+<h2>How to use this calculator</h2>
+<p>Enter your laptop's average power draw, the hours it is on per day and your price per kWh.</p>
+<h3>The charger rating is the maximum</h3>
+<p>A laptop with a 65 W charger does not draw 65 W all the time. Browsing and writing often take a fraction of that; gaming, video editing and charging a flat battery take the most. If you can, measure it with a plug-in energy meter for a day.</p>
+<table>
+  <thead><tr><th>Laptop</th><th>Typical average draw</th></tr></thead>
+  <tbody>
+    <tr><td>Thin and light, office work</td><td>10–30 W</td></tr>
+    <tr><td>Mainstream, mixed use</td><td>30–60 W</td></tr>
+    <tr><td>Gaming laptop under load</td><td>100–250 W</td></tr>
+  </tbody>
+</table>
+<p>A desktop PC with a monitor usually draws more; see the <a href="/calculators/gaming-pc">gaming PC calculator</a>.</p>
+<h3>Ways to cut the cost</h3>
+<ul>
+  <li>Use the battery-saver or balanced power mode.</li>
+  <li>Lower the screen brightness; the display is one of the biggest consumers.</li>
+  <li>Let it sleep after a few idle minutes.</li>
+</ul>
+`,
+  "electric-blanket": `
+<h2>How to use this calculator</h2>
+<p>Enter the blanket's wattage on the setting you use, the hours it is on per day and your price per kWh.</p>
+<h3>Warming the person, not the room</h3>
+<p>An electric blanket or heated throw puts heat right where you are, so it costs far less than heating a whole bedroom. A typical blanket uses 50–200 W; a portable heater often uses 1,000–2,000 W. Compare with the <a href="/calculators/heating-cost">heating cost calculator</a>.</p>
+<h3>Use it safely</h3>
+<ul>
+  <li>Follow the manufacturer's instructions, and do not use a blanket that is worn, scorched or has damaged wiring.</li>
+  <li>Many models are designed to warm the bed and then be switched off before sleeping; check yours.</li>
+  <li>Use the timer or auto-off setting if it has one.</li>
+</ul>
+`,
+  "ev-charging": `
+<h2>How to use this calculator</h2>
+<p>Enter your car's usable battery size, the charge level you start and end at, the charging efficiency, your car's efficiency in miles per kWh and your electricity price. The result shows the cost of this charge, of a full charge, and per 100 miles and 100 km.</p>
+<h3>Why efficiency matters</h3>
+<p>Not all the electricity from the wall reaches the battery. Some is lost as heat in the charger, the cables and the battery itself. At home, losses of about 5–15% are common, which is why the calculator divides by the charging efficiency.</p>
+<h3>Where to find your figures</h3>
+<ul>
+  <li><strong>Battery size:</strong> the usable capacity in the car's specifications.</li>
+  <li><strong>Miles per kWh:</strong> most electric cars show it on the dashboard or in the app. It drops in winter and at motorway speeds.</li>
+  <li><strong>Price:</strong> the unit rate on your bill. If you have an overnight or EV tariff, use the night rate for overnight charging.</li>
+</ul>
+<h3>Ways to cut the cost</h3>
+<ul>
+  <li>Charge overnight on a time-of-use tariff, if your supplier offers one. Read <a href="/guides/understanding-time-of-use-electricity-rates">time-of-use rates explained</a>.</li>
+  <li>Precondition the car while it is still plugged in on cold mornings.</li>
+  <li>More ideas in <a href="/guides/electric-vehicles-home-charging-costs">EV home charging costs</a>.</li>
+</ul>
+`,
+  "phone-charging": `
+<h2>How to use this calculator</h2>
+<p>Enter your phone's battery capacity in mAh, its battery voltage, the charging efficiency, how many full charges you use per day and your electricity price.</p>
+<h3>How the maths works</h3>
+<p>A battery's energy in watt-hours is its capacity in amp-hours times its voltage: 4,500 mAh × 3.85 V ≈ 17.3 Wh. Charging loses some energy as heat, so the wall supplies a little more than the battery stores. Even so, a year of daily charges uses only a few kilowatt-hours.</p>
+<h3>So what actually costs money?</h3>
+<p>Phones are among the cheapest devices to run. The bigger costs in a home are heating, cooling, hot water, cooking and drying clothes. See <a href="/guides/what-uses-the-most-electricity-in-a-home">what uses the most electricity in a home</a>.</p>
+<h3>Charging tips</h3>
+<ul>
+  <li>Unplug chargers you are not using; many draw a small standby current.</li>
+  <li>Wireless chargers lose more energy than cables, so they cost slightly more per charge.</li>
+</ul>
+`,
 };
